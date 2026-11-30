@@ -1,0 +1,26 @@
+# Published-style numbering baseline: Mask R-CNN R50-FPN v2 with one class per FDI position (32 classes),
+# trained on the chart model's training split (E radiographs only; scripts/prepare_fdi_detector_baseline.py).
+# Same architecture, schedule and optimiser as the structure detector (maskrcnn_r50_heldout.yaml); the final
+# epoch is used, as for the structure detector. No horizontal flips anywhere (they would swap FDI quadrants).
+experiment_name: b3_maskrcnn_r50_fdi32_baseline
+seed: 20260908
+data:
+  root: datasets/derived/unified_coco/v0.1.0          # image root
+  train_annotations: ../../fdi_detector_baseline/v0.1.1/instances_train.json
+  validation_annotations: ../../fdi_detector_baseline/v0.1.1/instances_validation.json
+  categories: [fdi_18, fdi_17, fdi_16, fdi_15, fdi_14, fdi_13, fdi_12, fdi_11,
+               fdi_21, fdi_22, fdi_23, fdi_24, fdi_25, fdi_26, fdi_27, fdi_28,
+               fdi_48, fdi_47, fdi_46, fdi_45, fdi_44, fdi_43, fdi_42, fdi_41,
+               fdi_31, fdi_32, fdi_33, fdi_34, fdi_35, fdi_36, fdi_37, fdi_38]
+  max_side: 1536
+model:
+  architecture: maskrcnn_resnet50_fpn_v2
+  pretrained: true
+training:
+  epochs: 30
+  batch_size: 2
+  workers: 4
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  checkpoint_dir: outputs/checkpoints/segmenter/b3_maskrcnn_r50_fdi32_baseline
+  amp: true

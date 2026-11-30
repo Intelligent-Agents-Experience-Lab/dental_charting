@@ -1,0 +1,24 @@
+experiment_name: contextual_fdi_v1_heldout
+seed: 20260908
+data:
+  root: datasets/derived/fdi_head/heldout_v0.1.0
+  image_root: datasets/derived/unified_coco/v0.1.0
+  train_annotations: instances_train.json
+  validation_annotations: instances_validation.json
+model:
+  backbone: vit_small_patch14_dinov2.lvd142m
+  pretrained: true
+  image_size: 224
+  dimension: 192
+  layers: 2
+  heads: 4
+  dropout: 0.1
+  use_geometry: true
+training:
+  epochs: 20
+  learning_rate: 0.0003
+  weight_decay: 0.01
+  checkpoint_dir: outputs/checkpoints/anatomy/contextual_fdi_v1_heldout
+decoder:
+  min_probability: 0.35
+  min_margin: 0.05

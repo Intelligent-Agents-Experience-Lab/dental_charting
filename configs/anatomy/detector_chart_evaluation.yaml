@@ -1,0 +1,40 @@
+# End-to-end chart evaluation on detector boxes (scripts/evaluate_detector_charts.py).
+# Pre-specified: NMS 0.7 (class-agnostic), match IoU 0.5, threshold grid 0.3..0.8, per-method threshold
+# chosen on the selection set only (max all-slots-correct, then slot accuracy, then higher threshold).
+output_dir: outputs/metrics/detector_charts
+min_score: 0.05
+models:
+  slot_checkpoint: outputs/checkpoints/anatomy/slot_chart_v1_heldout_cached_hash/latest.pt
+  fdi_checkpoint: outputs/checkpoints/anatomy/contextual_fdi_v1_heldout/latest.pt
+  gap_params: outputs/runbooks/gap_alignment/gap_alignment_params.pt
+  encoder: timm                     # or condition_checkpoint (offline; same frozen DINOv2 weights)
+  condition_checkpoint: outputs/checkpoints/conditions/anatomical_graph_v1_heldout/full_seed20261023_propensity/latest.pt
+# Detector calibration split: held out from the structure detector, the chart model and every test set
+# (disjoint by leakage group); its 233 fully numbered (E) radiographs.
+selection_set:
+  name: selection233
+  annotations: datasets/derived/unified_coco/v0.1.0/instances_calibration.json
+  require_state: E
+  image_root: datasets/derived/unified_coco/v0.1.0
+  structure_detections: outputs/detector_charts/structure/selection233.json
+  fdi_maskrcnn_detections: outputs/detector_charts/fdi_maskrcnn/selection233.json
+  fdi_yolo26_detections: outputs/detector_charts/fdi_yolo26/selection233.json
+test_sets:
+  - name: test265
+    annotations: datasets/derived/test_sets/v1/instances_test_chart.json
+    image_root: datasets/derived/unified_coco/v0.1.0
+    structure_detections: outputs/detector_charts/structure/test265.json
+    fdi_maskrcnn_detections: outputs/detector_charts/fdi_maskrcnn/test265.json
+    fdi_yolo26_detections: outputs/detector_charts/fdi_yolo26/test265.json
+  - name: doctor100
+    annotations: outputs/metrics/anatomy/fdi_normals_doctor_v1_coco.json
+    image_root: .                   # file names in this file are absolute paths
+    structure_detections: outputs/detector_charts/structure/doctor100.json
+    fdi_maskrcnn_detections: outputs/detector_charts/fdi_maskrcnn/doctor100.json
+    fdi_yolo26_detections: outputs/detector_charts/fdi_yolo26/doctor100.json
+  - name: karachi248
+    annotations: datasets/derived/aku_opg250/v0.1.1/instances_all.json
+    image_root: datasets/derived/aku_opg250/v0.1.1
+    structure_detections: outputs/detector_charts/structure/karachi248.json
+    fdi_maskrcnn_detections: outputs/detector_charts/fdi_maskrcnn/karachi248.json
+    fdi_yolo26_detections: outputs/detector_charts/fdi_yolo26/karachi248.json

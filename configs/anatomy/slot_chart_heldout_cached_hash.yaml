@@ -1,0 +1,38 @@
+experiment_name: slot_chart_v1_heldout_cached_hash
+seed: 20261023
+data:
+  # Same held-out FDI split as contextual_fdi_v1_heldout, so the
+  # proposed model and the learned-FDI baseline are compared on identical images.
+  # Held-out scheme: trained only on instances_train_heldout images; the provisional
+  # test pool (incl. all public reader-study images) is never seen.
+  root: datasets/derived/fdi_head/heldout_v0.1.1
+  image_root: datasets/derived/unified_coco/v0.1.0
+  train_annotations: instances_train.json
+  validation_annotations: instances_validation.json
+model:
+  backbone: vit_small_patch14_dinov2.lvd142m
+  image_size: 224
+  head:
+    dimension: 192
+    encoder_layers: 2
+    decoder_layers: 2
+    heads: 4
+    dropout: 0.1
+    use_geometry: true
+training:
+  epochs: 30
+  learning_rate: 0.0003
+  weight_decay: 0.01
+  occupancy_weight: 1.0
+  bootstrap: 1000
+  checkpoint_dir: outputs/checkpoints/anatomy/slot_chart_v1_heldout_cached_hash
+  feature_cache: outputs/slot_chart_features/dinov2_s14_224
+targets:
+  # Inferred 'absent' slots in FDI-exhaustive images are weak (W) supervision.
+  absent_weight: 0.5
+  require_all_numbered_for_absent: true
+  # Audit 2026-10-23: DENTEX 'quadrant-enumeration-disease' images number only the
+  # diseased teeth (median 12 numbered of ~28 present) but carry fdi_slot=E in
+  # unified_coco v0.1.0. Fixed in v0.1.1; this override is now a no-op guard for v0.1.0 runs.
+  fdi_state_overrides:
+    DENTEX/quadrant-enumeration-disease: P

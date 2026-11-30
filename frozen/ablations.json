@@ -1,0 +1,347 @@
+{
+ "protocol": "Post-hoc ablations of the gap-aware alignment (added 2026-11-03, after all test scoring; none is used for any choice).\nEach variant is fitted exactly like the chosen model C: on validation, 80 Adam steps, lr 0.08, L2 1e-3 to the initial\nvalues; 5-fold cross-fitting by leakage group for the validation estimate, then a refit on all validation images for\nthe test sets. Variants A, B, C, F reproduce the stored ones.",
+ "A_order_only_no_learning": {
+  "validation_crossfit": {
+   "slot_accuracy": 0.9309006211180124,
+   "all_correct": 0.5687203791469194,
+   "n_images": 315,
+   "n_complete": 211,
+   "n_slots": 7728
+  },
+  "params": {
+   "w_ptr": 1.0,
+   "w_fdi": 1.5,
+   "w_occ": 1.0,
+   "w_abs": 1.0,
+   "w_ins": -8.0,
+   "w_gap": 0.0,
+   "c_inc": 0.8,
+   "c_can": 0.9,
+   "c_pre": 0.9,
+   "c_mol": 1.3,
+   "w_end": 0.0
+  },
+  "test265": {
+   "slot_accuracy": 0.9401831371149958,
+   "all_correct": 0.5714285714285714,
+   "n_images": 265,
+   "n_complete": 245,
+   "n_slots": 8409
+  },
+  "doctor100": {
+   "slot_accuracy": 0.9205798928458871,
+   "all_correct": 0.5064935064935064,
+   "n_images": 100,
+   "n_complete": 77,
+   "n_slots": 3173
+  },
+  "aku250": {
+   "slot_accuracy": 0.9398031297324584,
+   "all_correct": 0.5084745762711864,
+   "n_images": 248,
+   "n_complete": 236,
+   "n_slots": 7924
+  }
+ },
+ "B_learned_no_gap": {
+  "validation_crossfit": {
+   "slot_accuracy": 0.9232660455486542,
+   "all_correct": 0.6208530805687204,
+   "n_images": 315,
+   "n_complete": 211,
+   "n_slots": 7728
+  },
+  "params": {
+   "w_ptr": -0.0034,
+   "w_fdi": 0.1025,
+   "w_occ": 0.1384,
+   "w_abs": 0.0548,
+   "w_ins": -6.0183,
+   "w_gap": 0.0,
+   "c_inc": 0.8,
+   "c_can": 0.9,
+   "c_pre": 0.9,
+   "c_mol": 1.3,
+   "w_end": 0.4156
+  },
+  "test265": {
+   "slot_accuracy": 0.9449399452967059,
+   "all_correct": 0.6163265306122448,
+   "n_images": 265,
+   "n_complete": 245,
+   "n_slots": 8409
+  },
+  "doctor100": {
+   "slot_accuracy": 0.9309801449732115,
+   "all_correct": 0.6623376623376623,
+   "n_images": 100,
+   "n_complete": 77,
+   "n_slots": 3173
+  },
+  "aku250": {
+   "slot_accuracy": 0.9502776375567895,
+   "all_correct": 0.597457627118644,
+   "n_images": 248,
+   "n_complete": 236,
+   "n_slots": 7924
+  }
+ },
+ "C_full": {
+  "validation_crossfit": {
+   "slot_accuracy": 0.9250776397515528,
+   "all_correct": 0.7014218009478673,
+   "n_images": 315,
+   "n_complete": 211,
+   "n_slots": 7728
+  },
+  "params": {
+   "w_ptr": -0.0009,
+   "w_fdi": 0.0888,
+   "w_occ": 0.0804,
+   "w_abs": 0.038,
+   "w_ins": -6.8196,
+   "w_gap": 1.2969,
+   "c_inc": 0.7976,
+   "c_can": 0.8076,
+   "c_pre": 0.7318,
+   "c_mol": 0.9123,
+   "w_end": 0.192
+  },
+  "test265": {
+   "slot_accuracy": 0.9471994291830182,
+   "all_correct": 0.6571428571428571,
+   "n_images": 265,
+   "n_complete": 245,
+   "n_slots": 8409
+  },
+  "doctor100": {
+   "slot_accuracy": 0.9372833280806807,
+   "all_correct": 0.7012987012987013,
+   "n_images": 100,
+   "n_complete": 77,
+   "n_slots": 3173
+  },
+  "aku250": {
+   "slot_accuracy": 0.9658001009591115,
+   "all_correct": 0.75,
+   "n_images": 248,
+   "n_complete": 236,
+   "n_slots": 7924
+  }
+ },
+ "F_no_slot_model_inputs": {
+  "validation_crossfit": {
+   "slot_accuracy": 0.9241718426501035,
+   "all_correct": 0.6824644549763034,
+   "n_images": 315,
+   "n_complete": 211,
+   "n_slots": 7728
+  },
+  "params": {
+   "w_ptr": 0.0,
+   "w_fdi": 0.1568,
+   "w_occ": 0.0,
+   "w_abs": 0.0,
+   "w_ins": -7.533,
+   "w_gap": 1.4585,
+   "c_inc": 0.8122,
+   "c_can": 0.8914,
+   "c_pre": 0.7842,
+   "c_mol": 0.9118,
+   "w_end": 0.2523
+  },
+  "test265": {
+   "slot_accuracy": 0.9441075038649066,
+   "all_correct": 0.6448979591836734,
+   "n_images": 265,
+   "n_complete": 245,
+   "n_slots": 8409
+  },
+  "doctor100": {
+   "slot_accuracy": 0.9322407815947054,
+   "all_correct": 0.6753246753246753,
+   "n_images": 100,
+   "n_complete": 77,
+   "n_slots": 3173
+  },
+  "aku250": {
+   "slot_accuracy": 0.9698384654215043,
+   "all_correct": 0.7627118644067796,
+   "n_images": 248,
+   "n_complete": 236,
+   "n_slots": 7924
+  }
+ },
+ "G_no_classifier_input": {
+  "validation_crossfit": {
+   "slot_accuracy": 0.9201604554865425,
+   "all_correct": 0.6824644549763034,
+   "n_images": 315,
+   "n_complete": 211,
+   "n_slots": 7728
+  },
+  "params": {
+   "w_ptr": 0.0585,
+   "w_fdi": 0.0,
+   "w_occ": 0.0402,
+   "w_abs": 0.0472,
+   "w_ins": -7.1988,
+   "w_gap": 1.4554,
+   "c_inc": 0.8361,
+   "c_can": 0.824,
+   "c_pre": 0.7659,
+   "c_mol": 0.8889,
+   "w_end": 0.1058
+  },
+  "test265": {
+   "slot_accuracy": 0.9413723391604234,
+   "all_correct": 0.6326530612244898,
+   "n_images": 265,
+   "n_complete": 245,
+   "n_slots": 8409
+  },
+  "doctor100": {
+   "slot_accuracy": 0.921840529467381,
+   "all_correct": 0.6363636363636364,
+   "n_images": 100,
+   "n_complete": 77,
+   "n_slots": 3173
+  },
+  "aku250": {
+   "slot_accuracy": 0.9597425542655225,
+   "all_correct": 0.7245762711864406,
+   "n_images": 248,
+   "n_complete": 236,
+   "n_slots": 7924
+  }
+ },
+ "H_one_shared_width": {
+  "validation_crossfit": {
+   "slot_accuracy": 0.9263716356107661,
+   "all_correct": 0.6919431279620853,
+   "n_images": 315,
+   "n_complete": 211,
+   "n_slots": 7728
+  },
+  "params": {
+   "w_ptr": 0.0108,
+   "w_fdi": 0.1016,
+   "w_occ": 0.0839,
+   "w_abs": 0.0322,
+   "w_ins": -7.5055,
+   "w_gap": 1.3457,
+   "c_inc": 0.8075,
+   "c_can": 0.8075,
+   "c_pre": 0.8075,
+   "c_mol": 0.8075,
+   "w_end": 0.2462
+  },
+  "test265": {
+   "slot_accuracy": 0.9486264716375312,
+   "all_correct": 0.6571428571428571,
+   "n_images": 265,
+   "n_complete": 245,
+   "n_slots": 8409
+  },
+  "doctor100": {
+   "slot_accuracy": 0.9341317365269461,
+   "all_correct": 0.6883116883116883,
+   "n_images": 100,
+   "n_complete": 77,
+   "n_slots": 3173
+  },
+  "aku250": {
+   "slot_accuracy": 0.9660524987380111,
+   "all_correct": 0.7415254237288136,
+   "n_images": 248,
+   "n_complete": 236,
+   "n_slots": 7924
+  }
+ },
+ "I_widths_fixed_at_init": {
+  "validation_crossfit": {
+   "slot_accuracy": 0.9262422360248447,
+   "all_correct": 0.7014218009478673,
+   "n_images": 315,
+   "n_complete": 211,
+   "n_slots": 7728
+  },
+  "params": {
+   "w_ptr": 0.0132,
+   "w_fdi": 0.1024,
+   "w_occ": 0.0995,
+   "w_abs": 0.0286,
+   "w_ins": -6.8887,
+   "w_gap": 0.8381,
+   "c_inc": 0.8,
+   "c_can": 0.9,
+   "c_pre": 0.9,
+   "c_mol": 1.3,
+   "w_end": 0.0112
+  },
+  "test265": {
+   "slot_accuracy": 0.9455345463194197,
+   "all_correct": 0.636734693877551,
+   "n_images": 265,
+   "n_complete": 245,
+   "n_slots": 8409
+  },
+  "doctor100": {
+   "slot_accuracy": 0.9353923731484399,
+   "all_correct": 0.7012987012987013,
+   "n_images": 100,
+   "n_complete": 77,
+   "n_slots": 3173
+  },
+  "aku250": {
+   "slot_accuracy": 0.965042907622413,
+   "all_correct": 0.7415254237288136,
+   "n_images": 248,
+   "n_complete": 236,
+   "n_slots": 7924
+  }
+ },
+ "J_no_end_term": {
+  "validation_crossfit": {
+   "slot_accuracy": 0.9265010351966874,
+   "all_correct": 0.6966824644549763,
+   "n_images": 315,
+   "n_complete": 211,
+   "n_slots": 7728
+  },
+  "params": {
+   "w_ptr": 0.0144,
+   "w_fdi": 0.0877,
+   "w_occ": 0.0834,
+   "w_abs": 0.0333,
+   "w_ins": -6.9582,
+   "w_gap": 1.416,
+   "c_inc": 0.8037,
+   "c_can": 0.8448,
+   "c_pre": 0.766,
+   "c_mol": 0.9319,
+   "w_end": 0.0
+  },
+  "test265": {
+   "slot_accuracy": 0.9491021524557022,
+   "all_correct": 0.6653061224489796,
+   "n_images": 265,
+   "n_complete": 245,
+   "n_slots": 8409
+  },
+  "doctor100": {
+   "slot_accuracy": 0.9350772139930665,
+   "all_correct": 0.7012987012987013,
+   "n_images": 100,
+   "n_complete": 77,
+   "n_slots": 3173
+  },
+  "aku250": {
+   "slot_accuracy": 0.9674406865219586,
+   "all_correct": 0.75,
+   "n_images": 248,
+   "n_complete": 236,
+   "n_slots": 7924
+  }
+ }
+}

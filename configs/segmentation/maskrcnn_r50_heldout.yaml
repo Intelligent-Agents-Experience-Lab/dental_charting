@@ -1,0 +1,24 @@
+experiment_name: b2_maskrcnn_r50_structure_heldout
+seed: 20260908
+data:
+  root: datasets/derived/unified_coco/v0.1.0
+  train_annotations: instances_train_heldout.json
+  validation_annotations: instances_calibration.json
+  categories:
+    - tooth_instance
+    - supernumerary_tooth
+    - implant
+    - pontic
+    - residual_root
+  max_side: 1536
+model:
+  architecture: maskrcnn_resnet50_fpn_v2
+  pretrained: true
+training:
+  epochs: 30
+  batch_size: 2
+  workers: 4
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  checkpoint_dir: outputs/checkpoints/segmenter/b2_maskrcnn_r50_structure_heldout
+  amp: true

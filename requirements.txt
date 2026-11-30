@@ -1,0 +1,11 @@
+torch
+torchvision
+timm
+numpy
+scipy
+scikit-learn
+pillow
+pyyaml
+matplotlib
+# optional
+# ultralytics==8.4.21
