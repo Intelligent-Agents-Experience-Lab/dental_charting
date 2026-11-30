@@ -81,4 +81,4 @@ Optional: Ultralytics 8.4 (YOLO26 baseline).
 
 ## Licence and citation
 
-Licence: to be chosen by the authors before release. Please cite the paper (details to be added on acceptance).
+Code licence: MIT (see `LICENSE`). The licence covers the code only, not the third-party datasets. Please cite the paper (details to be added on acceptance).
